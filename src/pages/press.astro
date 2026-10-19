@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const press = [
+  {
+    publication: "Artribune",
+    date: "November 2024",
+    title: "Incognito — Leila Leam svela i volti dietro i murales di Roma",
+    url: "#",
+    type: "Feature",
+  },
+  {
+    publication: "Alice nella Città",
+    date: "2024–2025",
+    title: "Official Festival Photographer",
+    url: "#",
+    type: "Collaboration",
+  },
+];
+---
+<Layout title="Press">
+  <section class="page-header">
+    <h1>Press</h1>
+  </section>
+
+  <section class="press-list">
+    {press.map((item) => (
+      <a href={item.url} class="press-item" target="_blank" rel="noopener">
+        <div class="press-meta">
+          <span class="type">{item.type}</span>
+          <span class="date">{item.date}</span>
+        </div>
+        <div class="press-content">
+          <p class="publication">{item.publication}</p>
+          <h2>{item.title}</h2>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    ))}
+  </section>
+
+  <section class="press-photo">
+    <img src="/images/beatrice-aiello-actress-portrait-leila-leam.jpg" alt="Portrait by Leila Leam" />
+  </section>
+</Layout>
+
+<style>
+  .page-header {
+    padding: 12rem 3rem 6rem;
+    text-align: center;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300;
+    letter-spacing: 0.12em;
+  }
+  .press-list {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .press-item {
+    display: grid;
+    grid-template-columns: 120px 1fr 40px;
+    gap: 2rem;
+    align-items: center;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: opacity 0.2s;
+  }
+  .press-item:hover { opacity: 0.7; }
+  .press-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .type {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .date {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .publication {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--text);
+  }
+  .arrow { color: var(--accent); font-size: 1.2rem; text-align: right; }
+
+  .press-photo {
+    max-width: 600px;
+    margin: 6rem auto;
+    padding: 0 3rem;
+  }
+  .press-photo img {
+    width: 100%;
+    filter: grayscale(100%);
+    opacity: 0.85;
+  }
+
+  @media (max-width: 768px) {
+    .press-list { padding: 0 1.5rem; }
+    .press-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .arrow { display: none; }
+    .press-photo { padding: 0 1.5rem; }
+  }
+</style>
