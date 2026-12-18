@@ -1,156 +1,51 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="Home">
-  <section class="hero">
-    <div class="hero-content">
+<Layout title="Home" description="Leila Leam, portrait photographer in Rome. Portraits of actors and actresses, art projects and festival photography.">
+  <header class="hero">
+    <div>
       <h1>Leila Leam</h1>
       <p class="tagline">Photographer · Rome</p>
-      <a href="/portraits" class="cta">View Work</a>
+      <a class="cta" href="/portraits">View Work</a>
     </div>
-  </section>
+  </header>
 
-  <section class="grid-section">
-    <div class="photo-grid">
-      <a href="/portraits" class="grid-item tall">
-        <img src="/images/portrait-1.jpg" alt="Portrait" loading="lazy" />
-        <span class="overlay">Portraits</span>
-      </a>
-      <a href="/projects" class="grid-item">
-        <img src="/images/incognito-1.jpg" alt="Incognito project" loading="lazy" />
-        <span class="overlay">Projects</span>
-      </a>
-      <a href="/projects" class="grid-item">
-        <img src="/images/alice-1.jpg" alt="Alice nella Città" loading="lazy" />
-        <span class="overlay">Alice nella Città</span>
-      </a>
-    </div>
-  </section>
+  <div class="home-grid">
+    <a class="tile tall" href="/portraits">
+      <div class="ph"><img src="/images/beatrice-aiello-actress-portrait-leila-leam.jpg" width="1335" height="2000" alt="Portrait of Beatrice Aiello by Leila Leam" /></div>
+      <span class="tag">Portraits</span>
+    </a>
+    <a class="tile" href="/projects">
+      <div class="ph"><img src="/images/incognito-murales-rome-leila-leam.jpg" width="2000" height="1335" alt="Incognito project" loading="lazy" /></div>
+      <span class="tag">Incognito</span>
+    </a>
+    <a class="tile" href="/projects">
+      <div class="ph"><img src="/images/lidia-vitale-actress-portrait-leila-leam-rome.jpg" width="2000" height="1335" alt="Lidia Vitale, portrait by Leila Leam" loading="lazy" /></div>
+      <span class="tag">Alice nella Città</span>
+    </a>
+  </div>
 
-  <section class="intro">
-    <div class="intro-inner">
-      <p class="intro-text">Visual artist and portrait photographer based in Rome. Leica SL2.</p>
-      <a href="/about" class="link-arrow">About →</a>
-    </div>
-  </section>
+  <div class="intro">
+    <p>Visual artist and portrait photographer based in Rome. Leica SL2.</p>
+    <a class="arrow" href="/about">About →</a>
+  </div>
 </Layout>
 
 <style>
-  .hero {
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center, rgba(200,184,154,0.04) 0%, transparent 70%);
-  }
-  .hero-content { position: relative; z-index: 1; }
-  h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(4rem, 12vw, 10rem);
-    font-weight: 300;
-    letter-spacing: 0.08em;
-    color: var(--text);
-    line-height: 1;
-    margin-bottom: 1rem;
-  }
-  .tagline {
-    font-size: 0.7rem;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 3rem;
-  }
-  .cta {
-    display: inline-block;
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    border: 1px solid rgba(232,228,223,0.3);
-    padding: 0.9rem 2.5rem;
-    color: var(--text);
-    transition: all 0.3s;
-  }
+  .hero { min-height: 66svh; display: grid; place-items: center; text-align: center; padding: 7rem 1.25rem 3rem; }
+  .hero h1 { font-family: var(--display); font-weight: 300; font-size: clamp(3.6rem, 12vw, 9rem); letter-spacing: 0.06em; line-height: 0.95; margin: 0 0 1.1rem; text-wrap: balance; }
+  .tagline { font-size: 0.64rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--accent); margin: 0 0 2.4rem; }
+  .cta { display: inline-block; font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; border: 1px solid rgba(236, 232, 227, 0.35); padding: 0.85rem 2.2rem; transition: border-color 0.3s, color 0.3s; }
   .cta:hover { border-color: var(--accent); color: var(--accent); }
-
-  .grid-section { padding: 0 3rem 6rem; }
-  .photo-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    grid-template-rows: auto auto;
-    gap: 0.5rem;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .grid-item {
-    position: relative;
-    overflow: hidden;
-    display: block;
-    background: #111;
-  }
-  .grid-item.tall { grid-row: span 2; aspect-ratio: 2/3; }
-  .grid-item:not(.tall) { aspect-ratio: 3/2; }
-  .grid-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(100%);
-    transition: transform 0.6s ease, opacity 0.3s;
-    opacity: 0.85;
-  }
-  .grid-item:hover img { transform: scale(1.03); opacity: 1; }
-  .overlay {
-    position: absolute;
-    bottom: 1.5rem; left: 1.5rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--accent);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .grid-item:hover .overlay { opacity: 1; }
-
-  .intro {
-    padding: 6rem 3rem;
-    display: flex;
-    justify-content: center;
-  }
-  .intro-inner {
-    max-width: 600px;
-    text-align: center;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    padding-top: 4rem;
-  }
-  .intro-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.4rem, 3vw, 2rem);
-    font-weight: 300;
-    font-style: italic;
-    color: var(--text);
-    line-height: 1.6;
-    margin-bottom: 2rem;
-  }
-  .link-arrow {
-    font-size: 0.65rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--accent);
-    transition: opacity 0.2s;
-  }
-  .link-arrow:hover { opacity: 0.7; }
-
-  @media (max-width: 768px) {
-    .grid-section { padding: 0 1rem 4rem; }
-    .photo-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
-    .grid-item.tall { grid-row: span 1; aspect-ratio: 3/4; }
-    .intro { padding: 4rem 1.5rem; }
+  .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 1100px; margin: 0 auto; padding: 0 max(1rem, 3vw) 5rem; }
+  .tile.tall { grid-row: span 2; display: flex; }
+  .tile.tall .ph { aspect-ratio: auto; flex: 1; min-height: 0; }
+  .intro { text-align: center; padding: 4.5rem 1.25rem 6rem; border-top: 1px solid var(--line); }
+  .intro p { font-family: var(--display); font-style: italic; font-weight: 300; font-size: clamp(1.3rem, 3vw, 1.9rem); line-height: 1.6; max-width: 30rem; margin: 0 auto 1.6rem; text-wrap: balance; }
+  .arrow { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+  @media (max-width: 700px) {
+    .home-grid { grid-template-columns: 1fr; padding-bottom: 3rem; }
+    .tile.tall { display: block; }
+    .tile.tall .ph { aspect-ratio: 3 / 4; }
   }
 </style>

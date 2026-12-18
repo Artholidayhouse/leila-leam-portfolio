@@ -2,65 +2,35 @@
 import Layout from '../layouts/Layout.astro';
 
 const portraits = [
-  { src: "/images/portrait-1.jpg", alt: "Portrait — Lidia Vitale" },
-  { src: "/images/portrait-2.jpg", alt: "Portrait" },
-  { src: "/images/portrait-3.jpg", alt: "Portrait" },
-  { src: "/images/portrait-4.jpg", alt: "Portrait" },
-  { src: "/images/portrait-5.jpg", alt: "Portrait" },
-  { src: "/images/portrait-6.jpg", alt: "Portrait" },
-  { src: "/images/portrait-7.jpg", alt: "Portrait" },
-  { src: "/images/portrait-8.jpg", alt: "Portrait" },
-  { src: "/images/portrait-9.jpg", alt: "Portrait" },
+  { src: "/images/lidia-vitale-actress-portrait-leila-leam-rome.jpg", w: 2000, h: 1335, alt: "Lidia Vitale, portrait by Leila Leam, Rome" },
+  { src: "/images/beatrice-aiello-actress-portrait-leila-leam.jpg", w: 1335, h: 2000, alt: "Beatrice Aiello, portrait by Leila Leam" },
+  { src: "/images/carlotta-galmarini-actress-portrait-leila-leam.jpg", w: 1335, h: 2000, alt: "Carlotta Galmarini, portrait by Leila Leam" },
+  { src: "/images/eleonora-gusmano-actress-portrait-leila-leam.jpg", w: 2000, h: 1335, alt: "Eleonora Gusmano, portrait by Leila Leam" },
+  { src: "/images/marina-parruli-actress-portrait-leila-leam-rome.jpg", w: 2000, h: 1333, alt: "Marina Parruli, portrait by Leila Leam, Rome" },
+  { src: "/images/eva-cela-actress-portrait-leila-leam-rome.jpg", w: 2000, h: 1335, alt: "Eva Cela, portrait by Leila Leam, Rome" },
+  { src: "/images/alberto-testone-actor-portrait-leila-leam.jpg", w: 1333, h: 2000, alt: "Alberto Testone, portrait by Leila Leam" },
+  { src: "/images/antonio-gargiulo-actor-portrait-leila-leam.jpg", w: 1333, h: 2000, alt: "Antonio Gargiulo, portrait by Leila Leam" },
+  { src: "/images/paolo-re-actor-portrait-leila-leam-rome.jpg", w: 1333, h: 2000, alt: "Paolo Re, portrait by Leila Leam, Rome" },
+  { src: "/images/pino-calabrese-actor-portrait-leila-leam-rome.jpg", w: 2000, h: 1335, alt: "Pino Calabrese, portrait by Leila Leam, Rome" },
+  { src: "/images/portrait-leila-leam-rome.jpg", w: 1335, h: 2000, alt: "Portrait by Leila Leam, Rome" },
 ];
 ---
-<Layout title="Portraits">
-  <section class="page-header">
-    <h1>Portraits</h1>
-  </section>
-
-  <section class="masonry">
+<Layout title="Portraits" description="Portraits of actors and actresses by Leila Leam, photographer in Rome. Headshots and book fotografici.">
+  <div class="head"><h1>Portraits</h1></div>
+  <p class="lede">Portraits of actors and actresses, shot in Rome. Headshots and book fotografici for casting, agencies and artists.</p>
+  <div class="masonry">
     {portraits.map((p) => (
-      <div class="item">
-        <img src={p.src} alt={p.alt} loading="lazy" />
-      </div>
+      <button type="button" class="shot" data-zoom>
+        <img src={p.src} width={p.w} height={p.h} alt={p.alt} loading="lazy" />
+      </button>
     ))}
-  </section>
+  </div>
 </Layout>
 
 <style>
-  .page-header {
-    padding: 12rem 3rem 4rem;
-    text-align: center;
+  .lede { max-width: 34rem; margin: -1.5rem auto 3rem; padding: 0 1.25rem; text-align: center; font-family: var(--display); font-style: italic; font-size: 1.2rem; line-height: 1.6; color: var(--fg-dim); }
+  .masonry { columns: 3; column-gap: 12px; max-width: 1200px; margin: 0 auto; padding: 0 max(1rem, 3vw) 5rem; }
+  @media (max-width: 700px) {
+    .masonry { columns: 2; column-gap: 8px; }
   }
-  h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    font-weight: 300;
-    letter-spacing: 0.12em;
-    color: var(--text);
-  }
-  .masonry {
-    columns: 3;
-    column-gap: 0.4rem;
-    padding: 0 3rem 6rem;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-  .item {
-    break-inside: avoid;
-    margin-bottom: 0.4rem;
-    overflow: hidden;
-    background: #111;
-  }
-  .item img {
-    width: 100%;
-    display: block;
-    filter: grayscale(100%);
-    transition: transform 0.5s ease, opacity 0.3s;
-    opacity: 0.9;
-  }
-  .item:hover img { transform: scale(1.02); opacity: 1; }
-
-  @media (max-width: 900px) { .masonry { columns: 2; padding: 0 1rem 4rem; } }
-  @media (max-width: 500px) { .masonry { columns: 1; } }
 </style>

@@ -6,6 +6,20 @@ const press = [
     publication: "Artribune",
     date: "November 2024",
     title: "Incognito — Leila Leam svela i volti dietro i murales di Roma",
+    url: "https://www.artribune.com",
+    type: "Feature",
+  },
+  {
+    publication: "La Repubblica",
+    date: "December 2024",
+    title: "I volti nascosti dei writer romani: la mostra Incognito",
+    url: "#",
+    type: "Review",
+  },
+  {
+    publication: "Corriere della Sera",
+    date: "November 2024",
+    title: "Street artist senza maschere: l'esposizione al Vaticano",
     url: "#",
     type: "Feature",
   },
@@ -18,105 +32,51 @@ const press = [
   },
 ];
 ---
-<Layout title="Press">
-  <section class="page-header">
-    <h1>Press</h1>
-  </section>
+<Layout title="Press" description="Press and publications featuring the work of photographer Leila Leam.">
+  <div class="head"><h1>Press</h1></div>
 
-  <section class="press-list">
-    {press.map((item) => (
-      <a href={item.url} class="press-item" target="_blank" rel="noopener">
-        <div class="press-meta">
-          <span class="type">{item.type}</span>
-          <span class="date">{item.date}</span>
-        </div>
-        <div class="press-content">
-          <p class="publication">{item.publication}</p>
-          <h2>{item.title}</h2>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-    ))}
-  </section>
+  <div class="press">
+    {press.map((item) => {
+      const hasLink = item.url !== "#";
+      const Tag = hasLink ? "a" : "div";
+      const linkProps = hasLink ? { href: item.url, target: "_blank", rel: "noopener" } : {};
+      return (
+        <Tag class="pitem" {...linkProps}>
+          <div class="pmeta">
+            <span class="ptype">{item.type}</span>
+            <span class="pdate">{item.date}</span>
+          </div>
+          <div>
+            <p class="ppub">{item.publication}</p>
+            <h2 class="phead">{item.title}</h2>
+          </div>
+          <span class="parrow">{hasLink ? "→" : ""}</span>
+        </Tag>
+      );
+    })}
+  </div>
 
-  <section class="press-photo">
-    <img src="/images/beatrice-aiello-actress-portrait-leila-leam.jpg" alt="Portrait by Leila Leam" />
-  </section>
+  <div class="presspic">
+    <button type="button" class="shot" data-zoom>
+      <img src="/images/carlotta-galmarini-actress-portrait-leila-leam.jpg" width="1335" height="2000" alt="Carlotta Galmarini, portrait by Leila Leam" loading="lazy" />
+    </button>
+  </div>
 </Layout>
 
 <style>
-  .page-header {
-    padding: 12rem 3rem 6rem;
-    text-align: center;
-  }
-  h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    font-weight: 300;
-    letter-spacing: 0.12em;
-  }
-  .press-list {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 3rem;
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-  .press-item {
-    display: grid;
-    grid-template-columns: 120px 1fr 40px;
-    gap: 2rem;
-    align-items: center;
-    padding: 2.5rem 0;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    transition: opacity 0.2s;
-  }
-  .press-item:hover { opacity: 0.7; }
-  .press-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-  .type {
-    font-size: 0.6rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .date {
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-  }
-  .publication {
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.4rem;
-  }
-  h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.3rem;
-    font-weight: 300;
-    color: var(--text);
-  }
-  .arrow { color: var(--accent); font-size: 1.2rem; text-align: right; }
-
-  .press-photo {
-    max-width: 600px;
-    margin: 6rem auto;
-    padding: 0 3rem;
-  }
-  .press-photo img {
-    width: 100%;
-    filter: grayscale(100%);
-    opacity: 0.85;
-  }
-
-  @media (max-width: 768px) {
-    .press-list { padding: 0 1.5rem; }
-    .press-item { grid-template-columns: 1fr; gap: 0.5rem; }
-    .arrow { display: none; }
-    .press-photo { padding: 0 1.5rem; }
+  .press { max-width: 850px; margin: 0 auto; padding: 0 max(1rem, 3vw); border-top: 1px solid var(--line); }
+  .pitem { display: grid; grid-template-columns: 110px 1fr 2rem; gap: 1.5rem; align-items: center; padding: 2.1rem 0; border-bottom: 1px solid var(--line); transition: opacity 0.2s; }
+  a.pitem:hover { opacity: 0.65; }
+  .pmeta { display: flex; flex-direction: column; gap: 0.35rem; }
+  .ptype { font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+  .pdate { font-size: 0.62rem; letter-spacing: 0.1em; color: var(--fg-dim); }
+  .ppub { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--fg-dim); margin: 0 0 0.4rem; }
+  .phead { font-family: var(--display); font-weight: 300; font-size: 1.25rem; line-height: 1.35; margin: 0; }
+  .parrow { color: var(--accent); text-align: right; }
+  .presspic { max-width: 560px; margin: 4.5rem auto 5rem; padding: 0 max(1rem, 3vw); }
+  .presspic .shot { margin: 0; }
+  @media (max-width: 700px) {
+    .pitem { grid-template-columns: 1fr; gap: 0.4rem; }
+    .parrow { display: none; }
   }
 </style>

@@ -1,17 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="About">
+<Layout title="About" description="About Leila Leam, visual artist and portrait photographer based in Rome, shooting on Leica SL2.">
   <section class="about">
-    <div class="about-image">
-      <img src="/images/lidia-vitale-actress-portrait-leila-leam-rome.jpg" alt="Leila Leam" />
+    <div class="aphoto">
+      <img src="/images/portrait-leila-leam-rome.jpg" width="1335" height="2000" alt="Portrait by Leila Leam, Rome" />
     </div>
-    <div class="about-text">
+    <div class="atext">
       <h1>About</h1>
       <p class="bio">
         Leila Leam is a visual artist and photographer based in Rome. Working with a Leica SL2,
-        she creates intimate black-and-white portraits that explore identity, presence, and the
-        relationship between subject and light.
+        she creates intimate portraits that explore identity, presence, and the relationship
+        between subject and light.
       </p>
       <p class="bio">
         Her work spans portraiture, documentary, and artistic projects — from the acclaimed
@@ -22,102 +22,34 @@ import Layout from '../layouts/Layout.astro';
       <p class="bio">
         Her photography has been featured in <em>Artribune</em>. She works from her studio in Ostia, Rome.
       </p>
-      <div class="details">
-        <div class="detail-item">
-          <span class="label">Camera</span>
-          <span class="value">Leica SL2</span>
-        </div>
-        <div class="detail-item">
-          <span class="label">Based in</span>
-          <span class="value">Rome, Italy</span>
-        </div>
-        <div class="detail-item">
-          <span class="label">Instagram</span>
-          <a href="https://www.instagram.com/leila_leamm" class="value link" target="_blank" rel="noopener">@leila_leamm</a>
-        </div>
-        <div class="detail-item">
-          <span class="label">Contact</span>
-          <a href="mailto:leylaleam@icloud.com" class="value link">leylaleam@icloud.com</a>
-        </div>
+      <div class="facts">
+        <div class="fact"><span class="flabel">Camera</span><span class="fval">Leica SL2</span></div>
+        <div class="fact"><span class="flabel">Based in</span><span class="fval">Rome, Italy</span></div>
+        <div class="fact"><span class="flabel">Instagram</span><a class="fval acc" href="https://www.instagram.com/leila_leamm" target="_blank" rel="noopener">@leila_leamm</a></div>
+        <div class="fact"><span class="flabel">Contact</span><a class="fval acc" href="mailto:leylaleam@icloud.com">leylaleam@icloud.com</a></div>
       </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .about {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-  }
-  .about-image {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow: hidden;
-    background: #0d0d0d;
-  }
-  .about-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(100%);
-    opacity: 0.9;
-  }
-  .about-text {
-    padding: 12rem 5rem 6rem 5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: 300;
-    letter-spacing: 0.12em;
-    margin-bottom: 3rem;
-    color: var(--text);
-  }
-  .bio {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.15rem;
-    font-weight: 300;
-    line-height: 1.9;
-    color: rgba(232,228,223,0.8);
-    margin-bottom: 1.5rem;
-  }
-  .details {
-    margin-top: 4rem;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    padding-top: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .detail-item {
-    display: flex;
-    gap: 2rem;
-    align-items: baseline;
-  }
-  .label {
-    font-size: 0.6rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--muted);
-    min-width: 80px;
-  }
-  .value {
-    font-size: 0.85rem;
-    color: var(--text);
-    letter-spacing: 0.05em;
-  }
-  .link { color: var(--accent); transition: opacity 0.2s; }
-  .link:hover { opacity: 0.7; }
-
-  @media (max-width: 900px) {
+  .about { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
+  .aphoto { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; padding: 5.5rem var(--matpad) 2rem; }
+  .aphoto img { width: auto; height: auto; max-width: 100%; max-height: calc(100svh - 8rem); background: #0b0b0b; box-shadow: 0 0 0 var(--matpad) var(--bg), 0 0 0 calc(var(--matpad) + 1px) var(--matline); }
+  .atext { padding: clamp(7rem, 16vh, 11rem) max(1.5rem, 4vw) 5rem; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+  .atext h1 { font-family: var(--display); font-weight: 300; font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: 0.12em; margin: 0 0 2.2rem; }
+  .bio { font-family: var(--display); font-size: 1.1rem; line-height: 1.85; color: rgba(236, 232, 227, 0.82); margin: 0 0 1.3rem; }
+  .bio em { color: var(--fg); }
+  .facts { margin-top: 2.6rem; padding-top: 1.8rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.9rem; }
+  .fact { display: flex; gap: 2rem; align-items: baseline; flex-wrap: wrap; }
+  .flabel { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--fg-dim); min-width: 80px; }
+  .fval { font-size: 0.84rem; overflow-wrap: anywhere; }
+  .fval.acc { color: var(--accent); transition: opacity 0.2s; }
+  a.fval:hover { opacity: 0.7; }
+  @media (max-width: 700px) {
     .about { grid-template-columns: 1fr; }
-    .about-image { position: relative; height: 60vh; }
-    .about-text { padding: 4rem 1.5rem 5rem; }
+    .aphoto { position: relative; height: auto; padding: 5.5rem calc(var(--matpad) + 10px) 1rem; }
+    .aphoto img { max-height: 70svh; }
+    .atext { padding: 2.5rem 1.25rem 4rem; }
   }
 </style>

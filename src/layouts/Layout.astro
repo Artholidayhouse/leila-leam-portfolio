@@ -4,6 +4,13 @@ interface Props {
   description?: string;
 }
 const { title, description = "Leila Leam — Photographer, Rome" } = Astro.props;
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const links = [
+  { href: "/portraits", label: "Portraits" },
+  { href: "/projects", label: "Projects" },
+  { href: "/press", label: "Press" },
+  { href: "/about", label: "About" },
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -14,101 +21,142 @@ const { title, description = "Leila Leam — Photographer, Rome" } = Astro.props
     <title>{title} — Leila Leam</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400&display=swap" rel="stylesheet" />
     <style is:global>
-      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      /* Dark graphite page, thin line frame around every photo */
       :root {
-        --bg: #080808;
-        --text: #e8e4df;
+        --bg: #262629;
+        --fg: #ece8e3;
+        --fg-dim: #a8a39d;
         --accent: #c8b89a;
-        --muted: #6a6560;
-        --font-serif: 'Cormorant Garamond', Georgia, serif;
-        --font-sans: 'Montserrat', sans-serif;
+        --line: rgba(255, 255, 255, 0.12);
+        --matline: rgba(255, 255, 255, 0.32);
+        --matpad: clamp(6px, 0.9vw, 11px);
+        --display: 'Cormorant Garamond', Georgia, serif;
+        --ui: 'Montserrat', system-ui, sans-serif;
+        color-scheme: dark;
       }
-      html { background: var(--bg); color: var(--text); font-family: var(--font-sans); }
-      body { min-height: 100vh; }
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--fg); font: 300 14px/1.5 var(--ui); letter-spacing: 0.04em; overflow-x: hidden; }
       a { color: inherit; text-decoration: none; }
-      img { display: block; max-width: 100%; }
+      img { display: block; max-width: 100%; height: auto; }
+      [hidden] { display: none !important; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+      /* navigation */
+      nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem max(1.25rem, 3vw); background: linear-gradient(to bottom, var(--bg), transparent); }
+      .logo { font-family: var(--display); font-weight: 300; font-size: 1.3rem; letter-spacing: 0.18em; }
+      .links { display: flex; gap: 2.2rem; list-style: none; margin: 0; padding: 0; }
+      .links a { font-size: 0.64rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--fg); opacity: 0.78; transition: color 0.2s, opacity 0.2s; }
+      .links a:hover, .links a[aria-current] { color: var(--accent); opacity: 1; }
+      .burger { display: none; background: none; border: 0; color: var(--fg); font-size: 1.5rem; line-height: 1; padding: 0.3rem; cursor: pointer; }
+      .drawer { position: fixed; inset: 0; z-index: 300; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.2rem; }
+      .drawer a { font-size: 0.75rem; letter-spacing: 0.35em; text-transform: uppercase; }
+      .drawer a[aria-current] { color: var(--accent); }
+      .drawer .x { position: absolute; top: 1.1rem; right: 1.2rem; background: none; border: 0; color: var(--fg); font-size: 1.4rem; cursor: pointer; padding: 0.4rem; }
+      @media (max-width: 700px) { .links { display: none; } .burger { display: block; } }
+
+      /* photo frames shared by all pages */
+      .head { padding: clamp(7rem, 16vh, 12rem) 1.25rem 3.5rem; text-align: center; }
+      .head h1 { font-family: var(--display); font-weight: 300; font-size: clamp(2.5rem, 7vw, 5.2rem); letter-spacing: 0.12em; margin: 0; text-wrap: balance; }
+      .tile { position: relative; display: block; padding: var(--matpad); box-shadow: inset 0 0 0 1px var(--matline); }
+      .ph { position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: #0b0b0b; width: 100%; }
+      .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+      .tile:hover .ph img { transform: scale(1.03); }
+      .tile .tag { position: absolute; left: calc(var(--matpad) + 14px); bottom: calc(var(--matpad) + 12px); font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8); pointer-events: none; }
+      .shot { display: block; width: 100%; margin: 0 0 12px; padding: var(--matpad); background: transparent; border: 0; box-shadow: inset 0 0 0 1px var(--matline); cursor: zoom-in; break-inside: avoid; }
+      .shot img { width: 100%; height: auto; background: #0b0b0b; }
+      .shot:hover, .tile:hover { outline: 1px solid var(--accent); outline-offset: -1px; }
+
+      /* footer */
+      footer { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem 1.5rem; flex-wrap: wrap; padding: 2.2rem max(1.25rem, 3vw) 3rem; border-top: 1px solid var(--line); font-size: 0.62rem; letter-spacing: 0.12em; color: var(--fg-dim); }
+      footer a:hover { color: var(--accent); }
+
+      /* full-size photo viewer */
+      .lb { position: fixed; inset: 0; z-index: 400; background: var(--bg); display: grid; place-items: center; padding: 3rem 1rem 1rem; cursor: zoom-out; }
+      .lb img { max-width: min(94vw, 1500px); max-height: calc(100svh - 4rem); width: auto; height: auto; background: #0b0b0b; }
+      .lb button { position: absolute; top: 0.8rem; right: 1rem; background: none; border: 0; color: var(--fg); font-size: 1.5rem; cursor: pointer; padding: 0.4rem; }
     </style>
   </head>
   <body>
-    <header>
-      <nav>
-        <a href="/" class="logo">Leila Leam</a>
-        <ul>
-          <li><a href="/portraits">Portraits</a></li>
-          <li><a href="/projects">Projects</a></li>
-          <li><a href="/press">Press</a></li>
-          <li><a href="/about">About</a></li>
-        </ul>
-        <button class="menu-toggle" aria-label="Menu">☰</button>
-      </nav>
-    </header>
+    <nav>
+      <a class="logo" href="/">Leila Leam</a>
+      <ul class="links">
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={path === l.href ? "page" : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    </nav>
+    <div class="drawer" id="drawer" hidden>
+      <button class="x" id="drawer-x" aria-label="Close menu">&#10005;</button>
+      <a href="/">Home</a>
+      {links.map((l) => (
+        <a href={l.href} aria-current={path === l.href ? "page" : undefined}>{l.label}</a>
+      ))}
+    </div>
+
     <main>
       <slot />
     </main>
+
     <footer>
-      <p>© 2025 Leila Leam · Rome</p>
+      <span>© 2025 Leila Leam · Rome</span>
       <a href="https://www.instagram.com/leila_leamm" target="_blank" rel="noopener">@leila_leamm</a>
     </footer>
-    <style>
-      header {
-        position: fixed;
-        top: 0; left: 0; right: 0;
-        z-index: 100;
-        padding: 1.5rem 3rem;
-        display: flex;
-        align-items: center;
-        background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0) 100%);
+
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+      <button type="button" id="lb-x" aria-label="Close photo">&#10005;</button>
+      <img alt="" />
+    </div>
+
+    <script>
+      const drawer = document.getElementById("drawer") as HTMLElement;
+      const burger = document.getElementById("burger") as HTMLElement;
+      function closeDrawer() {
+        drawer.hidden = true;
+        burger.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
       }
-      nav {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+      burger.addEventListener("click", () => {
+        drawer.hidden = false;
+        burger.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+      });
+      document.getElementById("drawer-x")?.addEventListener("click", closeDrawer);
+
+      const lb = document.getElementById("lb") as HTMLElement;
+      const lbImg = lb.querySelector("img") as HTMLImageElement;
+      let last: HTMLElement | null = null;
+      function closeLb() {
+        if (lb.hidden) return;
+        lb.hidden = true;
+        lbImg.removeAttribute("src");
+        document.body.style.overflow = "";
+        last?.focus();
       }
-      .logo {
-        font-family: var(--font-serif);
-        font-size: 1.4rem;
-        font-weight: 300;
-        letter-spacing: 0.15em;
-        color: var(--text);
-      }
-      ul {
-        list-style: none;
-        display: flex;
-        gap: 2.5rem;
-      }
-      ul li a {
-        font-family: var(--font-sans);
-        font-size: 0.7rem;
-        font-weight: 400;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--text);
-        opacity: 0.8;
-        transition: opacity 0.2s;
-      }
-      ul li a:hover { opacity: 1; color: var(--accent); }
-      .menu-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; }
-      footer {
-        padding: 3rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-top: 1px solid rgba(255,255,255,0.06);
-        font-size: 0.7rem;
-        letter-spacing: 0.1em;
-        color: var(--muted);
-      }
-      footer a { color: var(--muted); transition: color 0.2s; }
-      footer a:hover { color: var(--accent); }
-      @media (max-width: 768px) {
-        header { padding: 1.2rem 1.5rem; }
-        ul { display: none; }
-        .menu-toggle { display: block; }
-        footer { padding: 2rem 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
-      }
-    </style>
+      document.addEventListener("click", (e) => {
+        const t = e.target as HTMLElement;
+        const b = t.closest("[data-zoom]") as HTMLElement | null;
+        if (b) {
+          const im = b.querySelector("img") as HTMLImageElement;
+          lbImg.src = im.currentSrc || im.src;
+          lbImg.alt = im.alt;
+          last = b;
+          lb.hidden = false;
+          document.body.style.overflow = "hidden";
+          document.getElementById("lb-x")?.focus();
+          return;
+        }
+        if (!lb.hidden && t.closest("#lb")) closeLb();
+      });
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeLb();
+          closeDrawer();
+        }
+      });
+    </script>
   </body>
 </html>
